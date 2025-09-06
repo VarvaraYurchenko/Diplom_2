@@ -6,7 +6,7 @@ from generators import generate_user_data
 from methods.auth_methods import AuthMethods
 from data import Message
 
-@allure.feature("Создание пользователя")
+@allure.feature('Создание пользователя')
 class TestCreateUser:
     @allure.title('Успешное создание уникального пользователя')
     def test_create_user_success(self, cleanup_user):
@@ -32,7 +32,7 @@ class TestCreateUser:
 
         with allure.step('Проверить, что статус 403 и ошибка "User already exists"'):
             assert response.status_code == 403
-            assert response.json() == Message.EXPECTED_USER_EXISTS
+            assert response.json() == Message.USER_EXISTS
 
     @pytest.mark.parametrize('field', ['email', 'password', 'name'])
     @allure.title('Нельзя создать пользователя без обязательного поля email, password, name')
@@ -46,4 +46,4 @@ class TestCreateUser:
 
         with allure.step('Проверить, что статус 403 и ошибка "Email, password and name are required fields"'):
             assert response.status_code == 403
-            assert response.json() == Message.EXPECTED_MISSING_FIELDS
+            assert response.json() == Message.MISSING_FIELDS
