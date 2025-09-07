@@ -35,6 +35,5 @@ class TestData:
     NONEXISTENT_EMAIL = 'unknown_login_123_avadakedavra'
     NONEXISTENT_PASSWORD = 'unknown_password_123_avadakedavra'
 
-    # валидный и невалидный хеш ингредиентов
-    VALID_INGREDIENTS_HASH = ["60d3b41abdacab0026a733c6", "609646e4dc916e00276b2870"]
+    # невалидный хеш ингредиентов
     INVALID_INGREDIENT_HASH = ["invalid-hash-123-avadakedavra"]

@@ -1,10 +1,6 @@
-from generators import generate_user_data
-
-def modify_user_data(key, value):
-    user = generate_user_data()
-    user[key] = value
-    return user
+from methods.auth_methods import AuthMethods
 
 
-def modify_order_data(ingredients_list):
-    return {"ingredients": ingredients_list}
+def get_user_access_token(user_data):
+    login_response = AuthMethods.login_user(user_data["email"], user_data["password"])
+    return login_response.json()["accessToken"]
