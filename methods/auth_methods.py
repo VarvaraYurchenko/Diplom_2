@@ -19,4 +19,3 @@ class AuthMethods:
     def delete_user(token):
         headers = {"Authorization": token}
         return requests.delete(URL.USER_URL, headers=headers)
-
